@@ -35,8 +35,8 @@ The design has four main parts:
 | `acc_en_i` | 1 | input | `clk_i` | Access enable for register transactions |
 | `wr_en_i` | 1 | input | `clk_i` | 1 = write, 0 = read |
 | `addr_i` | 3 | input | `clk_i` | Register address |
-| `wdata_i` | 15 | input | `clk_i` | Write data |
-| `rdata_o` | 15 | output | `clk_i` | Read data (available same cycle as `acc_en_i`) |
+| `wdata_i` | 16 | input | `clk_i` | Write data |
+| `rdata_o` | 16 | output | `clk_i` | Read data (available same cycle as `acc_en_i`) |
 | `inputx_i` (×15) | 1 each | input | asynchronous | Selectable event sources |
 | `out_o` | 1 | output | `clk_i` | Output, synchronous, shape depends on mode |
 
@@ -54,7 +54,7 @@ The design has four main parts:
 | 5 | `COMMAND` | W | `Clear` (resets counter) and `SW Trigger` (software event source) |
 | 6 | `CAPTURE_VALUE` | R | Captured counter snapshot + `Timer Running` status bit |
 
-Full bit-level field descriptions are in the design spec provided during the program (`docs/`, if included in this repo).
+Full bit-level field descriptions follow the design specification provided during the program.
 
 ## Operation modes, in short
 
@@ -67,21 +67,23 @@ Full bit-level field descriptions are in the design spec provided during the pro
 ## Repository structure
 
 ```
-rtl/     RTL source (SystemVerilog)
-tb/      Testbench(es), if/when added
-docs/    Original design specification (optional)
+rtl/
+├── GPCounter.sv       Top-level module (register block, input mux/sync, counter core)
+├── RegisterBlock.sv   Memory-mapped register file
+├── CounterCore.sv     10-bit counter and PWM / Counter / Timer / Capture logic
+└── tb/                SystemVerilog testbenches (RegisterBlock_tb.sv, GPCounter_tb.sv)
 ```
 
-## Status
+## Implemented features
 
-🚧 Work in progress — built module by module during the summer school (register interface first, then PWM, then Counter/Timer, then top-level integration), following the day-by-day schedule below.
+Built incrementally during the summer school following the day-by-day schedule below:
 
 - [x] Register block + synchronous interface
 - [x] PWM mode
 - [x] Counter mode
 - [x] Timer mode
-- [ ] Capture feature
-- [ ] Top-level integration testbench
+- [x] Capture feature
+- [x] Top-level integration testbench
 
 ## Program schedule (for context)
 
