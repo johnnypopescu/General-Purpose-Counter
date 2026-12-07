@@ -81,27 +81,6 @@ module GPCounter_tb();
         input14_i_tb <= 0;
         input15_i_tb <= 0;
 
-        
-     //  rstn_i_tb <= 1;
-     //  acc_en_i_tb <= 1;
-     //  wr_en_i_tb <= 1;
-
-     //  //modul pwm
-
-     //  addr_i_tb   <= 3'd0;       // ctrlo
-     //  wdata_i_tb  <= 16'b 000000_0000000001;      //mode pwm
-     //  @(posedge clk_i_tb);
-     //  addr_i_tb   <= 3'd1;       // Adresa pentru pwm mode
-     //  wdata_i_tb  <= 16'b 001000_0111110100; 
-     //  #3125000     //duty cycle value 500 320hz
-     //  @(posedge clk_i_tb);
-     //  wdata_i_tb  <= 16'b 000000_0011111010;      //duty cycle value 250  100hz   1/100*25
-     //  
-     //  @(posedge clk_i_tb);
-     //  acc_en_i_tb <= 0;
-     //  wr_en_i_tb <= 0;
-       
-        
         #25
         // modul capture
 
@@ -188,5 +167,3 @@ $stop();
 
     end
 endmodule
-
-//LEsbDuWKsfbHkQoH

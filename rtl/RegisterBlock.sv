@@ -40,8 +40,8 @@ begin
 
 end
 
-assign clear_o = wr_en_i & (addr_i == 5) & acc_en_i &wdata_i[0];
-assign sw_trigger_o = wr_en_i & (addr_i == 4) & acc_en_i &wdata_i[4];
+assign clear_o = wr_en_i & (addr_i == 5) & acc_en_i & wdata_i[0];
+assign sw_trigger_o = wr_en_i & (addr_i == 5) & acc_en_i & wdata_i[4];
 
 always_comb begin
       if(acc_en_i & !wr_en_i)begin 

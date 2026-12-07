@@ -174,6 +174,3 @@ always_ff@(posedge clk_i or negedge rstn_i) begin
     end
 end
 endmodule
-
-//pt timer mode , daca tarer value i e setata ca 0 ce s ar intampla? 
-// tot asa pt timer mode zice ca se modifica val in 1 daca apr un eveniment 
